@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Books</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        .msg { padding: 10px; margin: 10px 0; background: #e9ffe9; border: 1px solid #9be59b; }
+        .err { padding: 10px; margin: 10px 0; background: #ffe9e9; border: 1px solid #e59b9b; }
+        a.button { display: inline-block; padding: 8px 12px; border: 1px solid #333; text-decoration: none; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+<h1>Books</h1>
+
+<div th:if="${message}" class="msg" th:text="${message}"></div>
+<div th:if="${error}" class="err" th:text="${error}"></div>
+
+<p>
+    <a class="button" th:href="@{/books/new}">+ Add New Book</a>
+</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Author</th>
+        <th>Title</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.price}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.title}"></td>
+        <td>
+            <!-- EDIT goes to GET /books/{id}/edit -->
+            <a th:href="@{/books/{id}/edit(id=${b.id})}">Edit</a>
+
+            <!-- DELETE must be POST /books/{id}/delete -->
+            <form th:action="@{/books/{id}/delete(id=${b.id})}" method="post"
+                  onsubmit="return confirm('Delete this book?');">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
